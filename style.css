@@ -1,0 +1,47 @@
+:root{color-scheme:dark;--acc:#5865f2;--bad:#f23f43;--ok:#23a55a;--ink:#f2f3f5;--mute:#949ba4;--line:#2b2d31}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--ink);font:15px "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:200px 1fr;min-height:100vh}
+nav{background:#1e1f22;padding:16px 8px;display:flex;flex-direction:column;gap:2px}
+nav strong{padding:0 10px 14px;font-size:17px}
+nav a{color:var(--mute);text-decoration:none;padding:8px 10px;border-radius:4px}
+nav a:hover,nav a.on{background:#404249;color:var(--ink)}
+main{padding:24px;min-width:0;max-width:900px}
+h1,h2{font-family:Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-weight:400}
+h1{font-size:34px;margin:0}h2{font-size:15px;margin:28px 0 10px}p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));column-gap:16px}
+.t{border-top:1px solid #4e5058;padding:10px 0 14px}
+.t span{display:block;font-size:13px;color:var(--mute)}
+.t b{font:300 28px Bahnschrift,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:var(--ink);border-radius:3px;padding:9px 16px;border:1px solid var(--acc);background:var(--acc)}
+button{cursor:pointer}button:hover{filter:brightness(1.15)}
+.ghost{background:none;border-color:#fff}
+input{width:100px;background:#1e1f22;border-color:var(--line);padding:8px}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+canvas{width:100%;border:1px solid var(--line)}
+#verdict,#warn{font-weight:600;font-size:17px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:7px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+@media(max-width:600px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}nav{flex-direction:row;align-items:center}nav strong{padding:0 10px}main{padding:16px}}
+#view{background:radial-gradient(#1e1f22,#000 70%);border:1px solid var(--line);min-height:160px}
+#view canvas{border:0;display:block}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+figure{margin:0}figcaption{color:var(--mute);margin-bottom:6px}
+iframe,img{width:100%;border:1px solid var(--line)}iframe{height:420px}
+
+body{background:#313338}nav{background:#1e1f22}.t{border:0;background:#2b2d31;border-radius:8px;padding:8px 10px;margin-bottom:8px}
+body.ov{grid-template-columns:64px 1fr}.ov nav{flex-direction:column;align-items:center;padding:12px 0;gap:10px}
+.ov nav a{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#313338}
+.ov nav a:hover,.ov nav a.on{border-radius:14px;background:#5865f2;color:#fff}
+.ov main{max-width:none;padding:0;height:100vh;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 12px;background:#2b2d31}
+header button{padding:5px 10px}#phase{margin-right:auto;color:#57f287}#clock{font:700 18px ui-monospace,Consolas,monospace}
+.board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;padding:8px}
+.card{background:#1e1f22;border:1px solid #3f4147;border-radius:10px;padding:8px;min-height:0;overflow:auto}
+.card h3{margin:0 0 6px;font-size:13px}.card p{margin:4px 0;font-size:12px}.wide{grid-column:span 2}
+.card canvas{border:0;max-height:calc(100% - 24px);object-fit:contain}
+#view canvas{max-height:none}.ov #view{min-height:0;max-width:300px;margin:auto}
+.ov .grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.ov .t{margin:0;padding:4px 8px}.ov .t b{font-size:19px}
+@media(max-width:900px){body.ov{grid-template-columns:1fr}.ov nav{flex-direction:row}.ov main{height:auto}.board{grid-template-columns:1fr;grid-template-rows:none}.wide{grid-column:auto}}
+.row{display:block;max-width:420px;margin:12px 0}.row b{float:right}input[type=range]{width:100%;padding:0;accent-color:#5865f2}#sc button{margin-bottom:8px}
+:root{--gAlt:#57f287;--gSpd:#00a8fc;--gVolt:#fee75c;--gAmp:#f0b232;--gLink:#eb459e;--map:#9b84ee}
+#windy{height:240px;max-width:480px}#nasa{max-width:360px;display:block}#alert{font-weight:700;font-size:17px}

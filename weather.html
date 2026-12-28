@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Glider telemetry</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head><body>
+<nav><strong>Glider</strong><a href="index.html"># flight</a><a class="on" href="weather.html"># weather</a><a href="overview.html"># all-in-one</a><a href="simulator.html"># simulator</a><a href="connect.html"># connect</a><a href="mission.html"># mission</a></nav>
+<main><section id="weather"><h1>Weather</h1>
+<label>Lat <input id="lat" value="-1.286"></label> <label>Lon <input id="lon" value="36.817"></label> <button id="load">Load weather</button>
+<p id="stamp"></p><h2>Nearby flights</h2><p id="alert" role="alert">Checking…</p><div class="scroll"><table id="planes"></table></div><p id="src"></p><h2>Conditions</h2><p id="verdict">Loading…</p><div class="grid" id="now"></div>
+<div class="scroll"><table id="hours"></table></div><h2>Wind, next 24 hours (km/h)</h2><p>Blue ECMWF, green GFS, red ICON</p><canvas id="cmp" width="600" height="200"></canvas><p id="met"></p>
+<h2>Live satellite (Windy)</h2><iframe id="windy" title="Windy satellite map"></iframe>
+<h2>NASA image, yesterday</h2><img id="nasa" alt="NASA satellite view around your location"><p>Imagery from NASA GIBS. Forecasts from Open-Meteo and MET Norway.</p></section>
+</main><script src="weather.js"></script></body></html>

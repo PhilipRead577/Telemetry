@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect vehicle</title><link rel="stylesheet" href="style.css"></head>
+<body><nav><strong>Glider</strong><a href="index.html"># flight</a><a class="on" href="connect.html"># connect</a><a href="mission.html"># mission</a></nav>
+<main><h1>Connect</h1><p>Receive only. Nothing here can steer your vehicle.</p>
+<label class="row">Device <select id="kind"><option value="mavlink">Flight controller (MAVLink)</option><option value="nmea">GPS module (NMEA)</option></select></label>
+<label class="row">Port <input id="port" list="ports" placeholder="COM3" style="width:220px"><datalist id="ports"></datalist></label>
+<label class="row">Baud <input id="baud" value="57600"></label>
+<p>MAVLink telemetry radios usually use 57600, many GPS modules 9600. For network telemetry, type udpin:0.0.0.0:14550 as the port.</p>
+<button id="go">Connect</button> <button id="off" class="ghost">Disconnect</button> <p id="status"></p></main>
+<script>
+const $=i=>document.getElementById(i);
+fetch('ports').then(r=>r.json()).then(a=>$('ports').innerHTML=a.map(p=>`<option value="${p.replace(/"/g,'')}">`).join('')).catch(()=>{});
+const send=kind=>fetch('connect?'+new URLSearchParams({kind,port:$('port').value,baud:$('baud').value}),{method:'POST',headers:{'X-Glider':'1'}});
+$('go').onclick=()=>send($('kind').value);$('off').onclick=()=>send('off');
+$('kind').onchange=()=>$('baud').value=$('kind').value==='nmea'?9600:57600;
+setInterval(async()=>{try{const t=await(await fetch('telemetry')).json();
+  $('status').textContent=t.status+(t.lat!=null?` · ${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}`:'')}catch(e){$('status').textContent='Run the app with server.py or the Windows app'}},1000);
+</script></body></html>

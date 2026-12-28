@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mission dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><link rel="stylesheet" href="mission.css"></head><body>
+<header><a href="index.html">← App</a><select id="mode"><option value="rocket">Rocket</option><option value="plane">Plane</option></select><select id="unit"><option value="1">m/s</option><option value="3.6">km/h</option><option value="1.944">knots</option></select>
+<button id="sim">Start simulation</button><button id="live">Live vehicle</button><button id="stop">Stop and save</button><button id="csv">CSV</button><button id="json">JSON</button></header>
+<main><div id="map" class="wide"></div><div id="tiles"></div>
+<section class="wide"><h2>Replay</h2><select id="history"></select><button id="play">Play</button><input id="scrub" type="range" min="0" value="0"></section>
+<section><h2>Events</h2><ol id="events"></ol></section><section><h2>Wind forecast</h2><div id="wind">Waiting for a position…</div></section></main>
+<dialog id="big"><h2 id="bt"></h2><canvas id="bc" width="800" height="320"></canvas><button onclick="this.parentNode.close()">Close</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script><script src="mission.js"></script></body></html>

@@ -1,0 +1,11 @@
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#111214;color:#f2f3f5;font:14px system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#1e1f22;position:sticky;top:0;z-index:1000}a{color:#aab4ff;align-self:center}
+button,select{font:inherit;color:#fff;background:#2b2d31;border:1px solid #4e5058;border-radius:6px;padding:8px 12px;cursor:pointer;transition:background .2s}button:hover{background:#5865f2}
+main,#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}main{padding:10px}#tiles,.wide{grid-column:1/-1}
+section,.tile{background:#1e1f22;border-radius:10px;padding:10px;min-width:0}h2{font-size:14px;margin:0 0 8px}
+.tile{border:1px solid #2b2d31;color:inherit;text-align:left;transition:transform .2s,border-color .2s}.tile:hover{transform:translateY(-2px);border-color:#5865f2;background:#1e1f22}
+.tile span{color:#949ba4}.tile b{display:block;font:300 28px Bahnschrift,"Arial Narrow",sans-serif}
+.tile svg{width:100%;max-width:220px;display:block}.tile path{fill:none;stroke-width:10;stroke:#2b2d31}.tile path.v{stroke:#00a8fc;transition:stroke-dashoffset .3s linear}
+#map{height:340px;z-index:0}#scrub{width:100%}#events{max-height:200px;overflow:auto;padding-left:20px}
+dialog{width:min(860px,95vw);background:#1e1f22;color:inherit;border:1px solid #5865f2;border-radius:12px}dialog canvas{width:100%}
+#wind div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #2b2d31}

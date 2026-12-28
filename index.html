@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Glider telemetry</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head><body>
+<nav><strong>Glider</strong><a class="on" href="index.html"># flight</a><a href="weather.html"># weather</a><a href="overview.html"># all-in-one</a><a href="simulator.html"># simulator</a><a href="connect.html"># connect</a><a href="mission.html"># mission</a></nav>
+<main><section id="flight"><h1>Flight</h1><p>Simulated data</p>
+<button id="run">Start flight</button> <button id="save" class="ghost">Download log</button>
+<p id="warn" role="status"></p><div class="grid" id="tele"></div>
+<h2>Attitude</h2><button id="model" class="ghost">Show rocket</button><p id="att"></p><div id="view"></div>
+<h2>Graphs</h2><div class="charts"><figure><figcaption>Altitude m</figcaption><canvas id="gAlt" width="600" height="200"></canvas></figure><figure><figcaption>Speed km/h</figcaption><canvas id="gSpd" width="600" height="200"></canvas></figure><figure><figcaption>Battery V</figcaption><canvas id="gVolt" width="600" height="200"></canvas></figure><figure><figcaption>Current A</figcaption><canvas id="gAmp" width="600" height="200"></canvas></figure><figure><figcaption>Link %</figcaption><canvas id="gLink" width="600" height="200"></canvas></figure><figure><figcaption>Track from home</figcaption><canvas id="map" width="600" height="360"></canvas></figure></div></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="app.js"></script></body></html>
