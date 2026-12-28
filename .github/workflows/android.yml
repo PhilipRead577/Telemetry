@@ -10,11 +10,14 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 21}
       - run: |
+          mkdir -p ~/.gradle/init.d
+          echo "allprojects { def m = 'https://maven-central.storage-download.googleapis.com/maven2/'; buildscript { repositories { maven { url = m }; google() } }; repositories { maven { url = m }; google() } }" > ~/.gradle/init.d/mirror.gradle
           mkdir -p /tmp/app/www && cp *.html *.js *.css *.json *.png /tmp/app/www/
           cp /tmp/app/www/mission.html /tmp/app/www/index.html
           sed -i 's#<a href="index.html">← App</a>##' /tmp/app/www/index.html
           cd /tmp/app && npm init -y && npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init "Glider Mission" com.glider.mission --web-dir www
-          npx cap add android && cd android && ./gradlew assembleDebug
+          npx cap add android && cd android
+          for i in 1 2 3; do ./gradlew assembleDebug && break; [ $i = 3 ] && exit 1; sleep 90; done
       - uses: actions/upload-artifact@v4
         with: {name: glider-apk, path: /tmp/app/android/app/build/outputs/apk/debug/app-debug.apk}
